@@ -1,0 +1,17 @@
+{
+  "name": "riba",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,web \"npm:dev --workspace=@riba/server\" \"npm:dev --workspace=@riba/web\"",
+    "build": "npm run build --workspace=@riba/server && npm run build --workspace=@riba/web",
+    "typecheck": "npm run typecheck --workspace=@riba/server && npm run typecheck --workspace=@riba/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}
